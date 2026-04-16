@@ -1,0 +1,27 @@
+src/lib/game-store.ts
+  b483cf4f6ac8dfd0 172-175,178
+src/components/GamePanel.tsx
+  b483cf4f6ac8dfd0 38-39,41-46,50,52-54,232-233
+src/app/page.tsx
+  b483cf4f6ac8dfd0 102-106,110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.0",
+  "base_commit_sha": "2d6e386e992a0002d2c6324ef6cc174210f38a3b",
+  "prompts": {
+    "b483cf4f6ac8dfd0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f442f0de-efce-45d4-82fd-eddd6346dd63",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "Harry Liu",
+      "messages": [],
+      "total_additions": 25,
+      "total_deletions": 23,
+      "accepted_lines": 25,
+      "overriden_lines": 0
+    }
+  }
+}
