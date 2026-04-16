@@ -35,30 +35,23 @@ const statusStyle = (state: GameState): string => {
   return 'text-gray-800'
 }
 
-// score 是引擎视角（当前走棋方优势为正），moveColor 是走这步棋的颜色
-// 走完后轮到对方，所以 score 是对方视角，需要翻转才是 moveColor 的视角
-const scoreLabel = (score: number | undefined, moveColor: Color): string => {
+// score 已统一为红方视角：正数=红方优，负数=黑方优
+const scoreLabel = (score: number | undefined): string => {
   if (score === undefined) return ''
-  // score 是走完后当前走棋方（即对手）的评估，翻转成走棋方视角
-  const s = -score
-  const side = moveColor === 'red' ? '红' : '黑'
-  const opponent = moveColor === 'red' ? '黑' : '红'
-  if (s > 9000) return `${side}必胜`
-  if (s < -9000) return `${opponent}必胜`
-  if (s > 300) return `${side}大优`
-  if (s > 100) return `${side}小优`
-  if (s < -300) return `${opponent}大优`
-  if (s < -100) return `${opponent}小优`
+  if (score > 9000) return '红必胜'
+  if (score < -9000) return '黑必胜'
+  if (score > 300) return '红大优'
+  if (score > 100) return '红小优'
+  if (score < -300) return '黑大优'
+  if (score < -100) return '黑小优'
   return '均势'
 }
 
-const scoreBadge = (score: number | undefined, moveColor: Color, playerColor: Color): string => {
+const scoreBadge = (score: number | undefined, playerColor: Color): string => {
   if (score === undefined) return 'bg-gray-200 text-gray-700'
-  const s = -score // 翻转成走棋方视角
-  const absS = Math.abs(s)
-  if (absS < 100) return 'bg-gray-200 text-gray-700'
-  // 对玩家有利=绿，对玩家不利=红
-  const favorPlayer = (s > 0 && moveColor === playerColor) || (s < 0 && moveColor !== playerColor)
+  if (Math.abs(score) < 100) return 'bg-gray-200 text-gray-700'
+  // 对玩家有利=绿，不利=红
+  const favorPlayer = (score > 0 && playerColor === 'red') || (score < 0 && playerColor === 'black')
   return favorPlayer ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
 }
 
@@ -236,8 +229,8 @@ export const GamePanel = ({
                     </span>
                   )}
                   {record.score !== undefined && (
-                    <span className={`ml-auto px-1.5 py-0.5 rounded text-xs shrink-0 ${scoreBadge(record.score, record.piece.color, state.playerColor)}`}>
-                      {scoreLabel(record.score, record.piece.color)}
+                    <span className={`ml-auto px-1.5 py-0.5 rounded text-xs shrink-0 ${scoreBadge(record.score, state.playerColor)}`}>
+                      {scoreLabel(record.score)}
                     </span>
                   )}
                 </div>

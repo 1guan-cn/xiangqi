@@ -99,10 +99,15 @@ export default function Home() {
 
         if (res.ok) {
           const data = await res.json()
+          // 引擎返回的 score 是 fen 中走棋方的视角
+          // record.piece.color 是刚走完的人，fen 中走棋方是对手
+          // 统一转为红方视角：如果 fen 中走棋方是红方，score 就是红方视角；否则取反
+          const nextColor = record.piece.color === 'red' ? 'black' : 'red'
+          const redScore = nextColor === 'red' ? data.score : -data.score
           dispatch({
             type: 'UPDATE_MOVE_SCORE',
             index: i,
-            score: data.score,
+            score: redScore,
             bestMove: data.bestMove,
           })
         }

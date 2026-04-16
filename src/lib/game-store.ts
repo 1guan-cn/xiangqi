@@ -169,9 +169,13 @@ export const gameReducer = (state: GameState, action: GameAction): GameState => 
       const notation = generateNotation(state.board, move, aiPiece)
 
       const check = isInCheck(newBoard, nextTurn)
+      // AI 返回的 score 是走棋方（AI）视角，统一转为红方视角存储
+      const redScore = action.score !== undefined
+        ? (state.turn === 'red' ? action.score : -action.score)
+        : undefined
       const record: MoveRecord = {
         move, fen, piece: aiPiece, captured, notation,
-        score: action.score,
+        score: redScore,
       }
 
       const newCaptured = { ...state.capturedPieces }
